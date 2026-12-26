@@ -1,0 +1,11 @@
+node_modules/
+dist/
+chats/
+*.tgz
+
+# The tests run copies of the fixture.
+/test/.app-*/
+/test/fixture/.data/
+
+.agents
+.claude
