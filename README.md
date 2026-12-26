@@ -1,6 +1,6 @@
 # electron-effect-ui-devtools
 
-[Effect UI](https://github.com/Effect-TS/effect)'s devtools for [Electron](https://www.electronjs.org) windows with a scheme of their own, such as `my-app://app/`. While you develop, you get:
+Use [Effect UI](https://github.com/Effect-TS/effect)'s devtools in an [Electron](https://www.electronjs.org) window that has a scheme of its own, such as `my-app://app/`. No file of your app changes. While you develop, you get:
 
 - **An inspector on the page.** It lists every message, what it changed and what caused it, and can show the page as it was at any step.
 - **An MCP server for agents**, with the same answers.
@@ -8,21 +8,34 @@
 
 A packaged app gets nothing.
 
-> Not on npm yet. Effect UI is still marked experimental, so an Effect update can break this package.
+> Not on npm yet, so you build it yourself for now, see [Install](#install). Effect UI is still marked experimental, so an Effect update can break this package.
 
 ## Why it exists
 
 Effect UI's Vite plugin does all this for a page that comes from Vite's address. If your app loads `http://localhost:5173` in development, that plugin is all you need.
 
-[Electron's security guide](https://www.electronjs.org/docs/latest/tutorial/security) recommends a scheme of your own instead of `file://`. Your preload, your CSP and your check of the sender then depend on that address, and a window that moves to Vite's address in development tests something else. With this package the window keeps its address. Only the files behind it come from Vite, and no file of your app changes.
+[Electron's security guide](https://www.electronjs.org/docs/latest/tutorial/security) recommends a scheme of your own instead of `file://`. Your preload, your CSP and your check of the sender then depend on that address, and a window that moves to Vite's address in development tests something else. With this package the window keeps its address, and only the files behind it come from Vite.
 
 ## Install
 
 Your app serves its pages with [`protocol.handle`](https://www.electronjs.org/docs/latest/api/protocol#protocolhandlescheme-handler) and builds them with Vite 8.
 
+Until the package is on npm, build it once. It leaves `electron-effect-ui-devtools-0.1.0.tgz` in its folder:
+
 ```sh
-pnpm add -D electron-effect-ui-devtools @effect/ui-devtools @effect/platform-node
+git clone https://github.com/frappe64/electron-effect-ui-devtools
+cd electron-effect-ui-devtools
+pnpm install
+pnpm pack
 ```
+
+Add that file to your app, with the two packages of Effect that it needs:
+
+```sh
+pnpm add -D ../electron-effect-ui-devtools/electron-effect-ui-devtools-0.1.0.tgz @effect/ui-devtools @effect/platform-node
+```
+
+Then write a script that starts your app:
 
 ```js
 // scripts/dev.mjs
@@ -48,20 +61,22 @@ Every window is its own session. The tools use the newest one unless told otherw
 
 ## Options
 
-| Option       | Default                    | What it does                                                                                                                                              |
-| ------------ | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `page`       | required                   | The folder of your built pages. For a window that opens `my-app://app/dist/index.html` it is `my-app://app/dist/`.                                        |
-| `configFile` | Vite looks for one         | The Vite config of your pages.                                                                                                                            |
-| `args`       | `["."]`                    | What you would write after `electron`.                                                                                                                    |
-| `env`        | `process.env`              | Electron's whole environment, as in Node's `spawn`.                                                                                                       |
-| `devtools`   | `{ port: 4774 }` and so on | The options of Effect UI's `DevToolsVite.plugin`. [Its README](https://github.com/Effect-TS/effect/tree/main/packages/ui/devtools) describes all of them. |
+| Option       | Default            | What it does                                                                                                                                              |
+| ------------ | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `page`       | required           | The folder of your built pages. For a window that opens `my-app://app/dist/index.html` it is `my-app://app/dist/`.                                        |
+| `configFile` | Vite looks for one | The Vite config of your pages.                                                                                                                            |
+| `args`       | `["."]`            | What you would write after `electron`.                                                                                                                    |
+| `env`        | `process.env`      | Electron's whole environment, as in Node's `spawn`.                                                                                                       |
+| `devtools`   | those of Effect UI | The options of Effect UI's `DevToolsVite.plugin`. [Its README](https://github.com/Effect-TS/effect/tree/main/packages/ui/devtools) describes all of them. |
 
-In `devtools` you are most likely to need `port`, because every project needs its own, and `dispatch: true`, which lets agents send messages to a component.
+In `devtools` you are most likely to need `port`, because every project needs its own (the default is 4774), and `dispatch: true`, which lets agents send messages to a component.
 
 Relative paths start in the folder you run the script in. `vite`, `electron` and `@effect/ui-devtools` are found from there too.
 
 ## Good to know
 
+- **No inspector in the window?** Then `page` doesn't fit. It has to be the beginning of what `location.href` says in the window's console.
+- **Nothing listens to the outside.** Vite and the devtools are on `127.0.0.1` only, and Vite lets no page but your app's own through to the devtools.
 - **Your CSP stays.** Vite's address, `ws://127.0.0.1` with a free port, is added to `connect-src`, in a `<meta>` tag and in a header. Nothing else changes.
 - **A CSP that forbids inline styles hides the inspector.** It uses `<style>` tags, and so does Vite for sheets that a module imports. Without `'unsafe-inline'` in `style-src` the inspector stays blank and those sheets don't apply. Agents still work.
 - **What Vite doesn't have comes from your app**, for example a script that your handler writes itself.
@@ -80,7 +95,7 @@ pnpm check
 pnpm demo
 ```
 
-The tests build the package and run it with a small app in a real Electron. `pnpm demo` opens that app. Tested on Windows and Linux with Electron 45.8.2, Effect 4.2.2 and Vite 8.4.
+The tests build the package and run it with a small app in a real Electron. On a machine without a display, run `xvfb-run pnpm test`. `pnpm demo` opens the small app. Tested on Windows and Linux with Electron 45.8.2, Effect 4.2.2 and Vite 8.4.
 
 ## License
 
