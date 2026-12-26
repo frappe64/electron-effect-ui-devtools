@@ -95,7 +95,7 @@ pnpm check
 pnpm demo
 ```
 
-The tests build the package and run it with a small app in a real Electron. On a machine without a display, run `xvfb-run pnpm test`. `pnpm demo` opens the small app. Tested on Windows and Linux with Electron 45.8.2, Effect 4.2.2 and Vite 8.4.
+The tests build the package and run it with a small app in a real Electron. On a machine without a display, run `xvfb-run pnpm test`. `pnpm demo` opens the small app. Tested on Windows, Linux and macOS with Electron 45.8.2, Effect 4.2.2 and Vite 8.4.
 
 ## License
 
