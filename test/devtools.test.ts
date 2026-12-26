@@ -114,6 +114,13 @@ describe.concurrent("the window", () => {
     expect(await app.page.title()).toBe("only the app has it");
   });
 
+  test("the packages that another Vite server of the app has bundled stay", async ({ expect }) => {
+    const file = "node_modules/.vite/deps/_metadata.json";
+    await using app = await startApp({ files: { [file]: "{}" } });
+    await inspector(app.page);
+    expect(readFileSync(join(app.folder, file), "utf8")).toBe("{}");
+  });
+
   test("an address of the page's router gets the page from Vite", async ({ expect }) => {
     await using app = await startApp();
     await inspector(app.page);

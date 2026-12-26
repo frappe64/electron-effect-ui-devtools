@@ -62,6 +62,8 @@ export const dev = async (options: Options): Promise<number> => {
     // What Vite does not have is a 404 and not index.html, so that the app is asked for it.
     appType: "mpa",
     clearScreen: false,
+    // Not the usual one: another Vite server of the app may be running on that.
+    cacheDir: resolve("node_modules/.vite/electron-effect-ui-devtools"),
     server: {
       host: "127.0.0.1",
       port,

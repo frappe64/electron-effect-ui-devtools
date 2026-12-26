@@ -1,8 +1,16 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { once } from "node:events";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+  mkdirSync,
+} from "node:fs";
 import { createServer } from "node:net";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type Browser, chromium, type Page } from "playwright-core";
 
@@ -44,6 +52,8 @@ export interface Options {
   readonly main?: string;
   readonly env?: Record<string, string>;
   readonly devtoolsPort?: number;
+  /** Files that are there before it starts. */
+  readonly files?: Readonly<Record<string, string>>;
   /** Changes to the app's files before it starts. */
   readonly changes?: ReadonlyArray<Change>;
 }
@@ -72,6 +82,7 @@ export const run = async ({
   main = ".",
   env = {},
   devtoolsPort,
+  files = {},
   changes = [],
 }: Options = {}): Promise<Run> => {
   const { folder } = copyApp();
@@ -82,6 +93,10 @@ export const run = async ({
     if (after === before) throw new Error(`Nothing to change in ${file}.`);
     writeFileSync(path, after);
   };
+  for (const [file, text] of Object.entries(files)) {
+    mkdirSync(dirname(join(folder, file)), { recursive: true });
+    writeFileSync(join(folder, file), text);
+  }
   for (const each of changes) change(each);
 
   const logFile = join(folder, "log.txt");
