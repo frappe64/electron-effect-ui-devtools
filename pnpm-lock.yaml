@@ -199,20 +199,20 @@ importers:
   .:
     devDependencies:
       '@effect/platform-node':
-        specifier: 4.2.2
-        version: 4.2.2(effect@4.2.2)(redis@6.4.0)
+        specifier: 4.2.3
+        version: 4.2.3(effect@4.2.3)(redis@6.4.0)
       '@effect/ui-devtools':
-        specifier: 4.2.2
-        version: 4.2.2(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.4.0))(effect@4.2.2)
+        specifier: 4.2.3
+        version: 4.2.3(@effect/platform-node@4.2.3(effect@4.2.3)(redis@6.4.0))(effect@4.2.3)
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
       effect:
-        specifier: 4.2.2
-        version: 4.2.2
+        specifier: 4.2.3
+        version: 4.2.3
       electron:
-        specifier: 45.8.2
-        version: 45.8.2
+        specifier: 45.8.3
+        version: 45.8.3
       playwright-core:
         specifier: ^1.66.1
         version: 1.66.1
@@ -249,25 +249,25 @@ packages:
   '@blazediff/core@1.10.0':
     resolution: {integrity: sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ==}
 
-  '@effect/platform-node-shared@4.2.2':
-    resolution: {integrity: sha512-Q61yhwkWlxfDVQnkl32talb9ZXkeE+Y9TL3l/3iOrpeaSyAz+s2m3HBKlcj9dREdtcaXc4C2IXmWpWkXw3HC5A==}
+  '@effect/platform-node-shared@4.2.3':
+    resolution: {integrity: sha512-fjg+9pUEB6X5c7LkWFNfah+g538nZa7t5dYcVCI4e/DGUn+MhARSEjx49lTtRDKzYn1RtvPZg0PG0vHxF86c+g==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
-      effect: ^4.2.2
+      effect: ^4.2.3
 
-  '@effect/platform-node@4.2.2':
-    resolution: {integrity: sha512-oZq3tVjlIdZrpBq7ZJs1t/HJwCXRqEWb9p3RI1rfNMiWCmiaohq2hSmXmTo3YxmvfFPfBWteCaJccdRuFJ86mQ==}
+  '@effect/platform-node@4.2.3':
+    resolution: {integrity: sha512-mxcz+0JjZeK0NMuyRHO8LYeqAhq+F9OnoBxEWgNaDNIYPa3SxJPGFXIZXR9vQBtoVRkQj39zse/S89hPXxFafg==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
-      effect: ^4.2.2
+      effect: ^4.2.3
       redis: '>=5.1.0 <7.0.0'
 
-  '@effect/ui-devtools@4.2.2':
-    resolution: {integrity: sha512-HduWQ/q8k29Sp44oo6lyrWt8DlN1Q3VQ4C4hFTo2JIqI1q9x50hJjJeLwltQqHXPmpfq/1VeBwxZbKkz4iL/FA==}
+  '@effect/ui-devtools@4.2.3':
+    resolution: {integrity: sha512-AwBfEnPj3uiCs+RgOrbR7yXgWwO6OzPKvGlNLVbP4WL7ZqmDGVqctxbJ5EoVq0mAsbu0HnvHv7j/7cNgW1SQ2A==}
     hasBin: true
     peerDependencies:
-      '@effect/platform-node': ^4.2.2
-      effect: ^4.2.2
+      '@effect/platform-node': ^4.2.3
+      effect: ^4.2.3
     peerDependenciesMeta:
       '@effect/platform-node':
         optional: true
@@ -1025,11 +1025,11 @@ packages:
   dom-accessibility-api@0.5.16:
     resolution: {integrity: sha512-X7BJ2yElsnOJ30pZF4uIIDfBEVgF4XEBxL9Bxhy6dnrm5hkzqmsWHGTiHqRiITNhMyFLyAiWndIJP7Z1NTteDg==}
 
-  effect@4.2.2:
-    resolution: {integrity: sha512-iYBilUlMJY+NaRfUTB9XmljxG4Dm/q7NDTo6CP5qocYvB91+3XzcFtJnVxKHqU09HZ509TxPtQegXad6Uqnrpg==}
+  effect@4.2.3:
+    resolution: {integrity: sha512-2PnV/2Esh4NoB315HaDO9XCQDoSOkIXjfcUXbdLfM+or8GG0qfKZD34Kk15t10nbotUvYfj1dbz2RgvWFs/XiA==}
 
-  electron@45.8.2:
-    resolution: {integrity: sha512-m8Nk0X0bvjDBzMiFaOAW55ZuL/Bd8E76RpWfKCLDnQSNck+pVjAVybLfSAd5ju6boPpZsetOKpTs/7/RND9mTQ==}
+  electron@45.8.3:
+    resolution: {integrity: sha512-Vw6IddBVwV6xCBpdLPOl7aPUUhLI7ZWbA7733YU1TXKj16d2tJ+5/6IsRA9K37Y9JtHNDE7NRn6ufcHYH8KrtA==}
     engines: {node: '>= 22.12.0'}
     hasBin: true
 
@@ -1424,30 +1424,30 @@ snapshots:
 
   '@blazediff/core@1.10.0': {}
 
-  '@effect/platform-node-shared@4.2.2(effect@4.2.2)':
+  '@effect/platform-node-shared@4.2.3(effect@4.2.3)':
     dependencies:
       '@types/ws': 8.18.2
-      effect: 4.2.2
+      effect: 4.2.3
       ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.4.0)':
+  '@effect/platform-node@4.2.3(effect@4.2.3)(redis@6.4.0)':
     dependencies:
-      '@effect/platform-node-shared': 4.2.2(effect@4.2.2)
-      effect: 4.2.2
+      '@effect/platform-node-shared': 4.2.3(effect@4.2.3)
+      effect: 4.2.3
       redis: 6.4.0
       undici: 8.14.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@effect/ui-devtools@4.2.2(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.4.0))(effect@4.2.2)':
+  '@effect/ui-devtools@4.2.3(@effect/platform-node@4.2.3(effect@4.2.3)(redis@6.4.0))(effect@4.2.3)':
     dependencies:
-      effect: 4.2.2
+      effect: 4.2.3
     optionalDependencies:
-      '@effect/platform-node': 4.2.2(effect@4.2.2)(redis@6.4.0)
+      '@effect/platform-node': 4.2.3(effect@4.2.3)(redis@6.4.0)
 
   '@electron-internal/extract-zip@1.0.11': {}
 
@@ -1900,9 +1900,9 @@ snapshots:
 
   dom-accessibility-api@0.5.16: {}
 
-  effect@4.2.2: {}
+  effect@4.2.3: {}
 
-  electron@45.8.2:
+  electron@45.8.3:
     dependencies:
       '@electron-internal/extract-zip': 1.0.11
       '@electron/get': 5.1.1
